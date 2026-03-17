@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Piñata Shop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">Piñata Party</div>
+    <div class="menu">
+        <input type="text" id="searchInput" placeholder="Пошук..." oninput="filterItems()">
+        <button onclick="showAuth()">Вхід</button>
+        <div class="cart-btn" onclick="openCartPanel()">Кошик<span id="count">0</span></div>
+    </div>
+</header>
+
+<section class="news-box">
+    <h3>Новини магазину</h3>
+    <div id="newsArea"></div>
+</section>
+
+<div class="controls">
+    <button onclick="changeCat('all')">Усі</button>
+    <button onclick="changeCat('kids')">Дитячі</button>
+    <button onclick="changeCat('fruit')">Фрукти</button>
+    <select id="sortPrice" onchange="draw()">
+        <option value="none">Сортувати за ціною</option>
+        <option value="up">Від дешевих</option>
+        <option value="down">Від дорогих</option>
+    </select>
+</div>
+
+<div id="gallery" class="container"></div>
+
+<div class="center">
+    <button id="more" onclick="moreitem()">Показати більше</button>
+</div>
+
+<div id="modalAds" class="modal">
+    <div class="modal-content">
+        <h2><p>&#128205;</p> Супер Акція!</h2>
+        <p>Зачекайте <span id="seconds">5</span> сек, щоб отримати бонус.</p>
+        <button id="closeAds" disabled>Закрити</button>
+    </div>
+</div>
+
+<div id="subscribePanel" class="subscribe-panel" style="display:none;">
+    Підпишись на новини!
+    <button onclick="saveSub(true)">Так</button>
+    <button onclick="saveSub(false)">Ні</button>
+</div>
+
+<div id="cartSide" class="side-panel">
+    <h3>Мій кошик</h3>
+    <div id="cartList"></div>
+    <button onclick="openCartPanel()">Закрити</button>
+</div>
+
+<button id="toTop" onclick="scrollToTop()">↑ Вгору</button>
+
+<script src="script.js"></script>
+</body>
+</html>
